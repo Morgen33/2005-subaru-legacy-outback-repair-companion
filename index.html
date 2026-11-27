@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2005 Subaru Legacy/Outback Repair Companion</title>
+<style>
+  :root {
+    --subaru-blue: #0033a0;
+    --subaru-silver: #e8e8e8;
+    --accent: #ff6b00;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #5a5a5a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, var(--subaru-blue), #001a5c);
+    color: white;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  header h1 { margin: 0; font-size: 1.6rem; }
+  header p { margin: 0.3rem 0 0; opacity: 0.9; font-size: 0.95rem; }
+  nav {
+    display: flex;
+    overflow-x: auto;
+    background: white;
+    border-bottom: 1px solid #ddd;
+    padding: 0.5rem;
+    gap: 0.5rem;
+  }
+  nav button {
+    flex: 0 0 auto;
+    padding: 0.6rem 1rem;
+    border: none;
+    background: transparent;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--subaru-blue);
+  }
+  nav button.active {
+    background: var(--subaru-blue);
+    color: white;
+  }
+  main { padding: 1rem; max-width: 900px; margin: 0 auto; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .card h2, .card h3 { margin-top: 0; color: var(--subaru-blue); }
+  .warning {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 0.8rem 1rem;
+    margin: 1rem 0;
+    border-radius: 4px;
+  }
+  .danger {
+    background: #f8d7da;
+    border-left: 4px solid #dc3545;
+    padding: 0.8rem 1rem;
+    margin: 1rem 0;
+    border-radius: 4px;
+  }
+  .success {
+    background: #d1e7dd;
+    border-left: 4px solid #198754;
+    padding: 0.8rem 1rem;
+    margin: 1rem 0;
+    border-radius: 4px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { padding: 0.5rem; text-align: left; border-bottom: 1px solid #eee; }
+  th { background: #f8f9fa; }
+  .symptom-list button, .code-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.8rem;
+    margin: 0.3rem 0;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .symptom-list button:hover, .code-btn:hover { background: #e9ecef; }
+  input, select {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin: 0.5rem 0;
+    font-size: 1rem;
+  }
+  .result { margin-top: 1rem; }
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-right: 0.4rem;
+  }
+  .badge-high { background: #dc3545; color: white; }
+  .badge-med { background: #ffc107; color: black; }
+  .badge-low { background: #198754; color: white; }
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  @media (min-width: 600px) {
+    header h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>2005 Subaru Legacy / Outback</h1>
+  <p>Repair Companion • BL/BP Chassis • USDM</p>
+</header>
+<nav>
+  <button class="active" data-section="overview">Overview</button>
+  <button data-section="maintenance">Maintenance</button>
+  <button data-section="symptoms">Symptoms</button>
+  <button data-section="codes">DTC Codes</button>
+  <button data-section="common">Common Issues</button>
+  <button data-section="manual">Manual Notes</button>
+</nav>
+<main>
+  <!-- OVERVIEW -->
+  <div id="overview" class="section active">
+    <div class="card">
+      <h2>Vehicle Overview</h2>
+      <p><strong>Models:</strong> 2005 Subaru Legacy (BL sedan) and Outback (BP wagon)</p>
+      <p><strong>Engines:</strong></p>
+      <ul>
+        <li>2.5L EJ253 SOHC (most common, non-turbo)</li>
+        <li>2.5L turbo (Legacy GT / Outback XT)</li>
+        <li>3.0L EZ30 H6 (some Outback models)</li>
+      </ul>
+      <p><strong>Drivetrain:</strong> Symmetrical AWD standard</p>
+      <div class="warning">
+        <strong>Critical Note:</strong> The 2.5L EJ25 engines are interference engines. A broken timing belt will bend valves. Replace timing belt + water pump + tensioners at recommended interval.
+      </div>
+    </div>
+    <div class="card">
+      <h3>Known Reliability Notes</h3>
+      <p>Based on owner reports and NHTSA data, top problem areas include:</p>
+      <ul>
+        <li>Head gaskets (EJ25 around 100-150k miles)</li>
+        <li>Suspension components (bushings, control arms)</li>
+        <li>Catalytic converters / O2 sensors (P0420)</li>
+        <li>CV joints and boots</li>
+        <li>Airbag system warnings</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MAINTENANCE -->
+  <div id="maintenance" class="section">
+    <div class="card">
+      <h2>Maintenance Schedule (US, Normal Conditions)</h2>
+      <p>Intervals are approximate. Always refer to the official schedule for your exact model and conditions.</p>
+      <table>
+        <tr><th>Item</th><th>Interval</th><th>Notes</th></tr>
+        <tr><td>Engine Oil & Filter</td><td>Every 7,500 miles / 7.5 months</td><td>2.5L. Use Subaru-spec oil.</td></tr>
+        <tr><td>Spark Plugs</td><td>~30,000 miles (2.5 non-turbo)</td><td>Iridium recommended</td></tr>
+        <tr><td>Timing Belt + Water Pump</td><td>105,000 miles / 105 months</td><td><strong>Critical – Interference engine</strong></td></tr>
+        <tr><td>Drive Belts</td><td>Inspect 30k, replace ~105k</td><td></td></tr>
+        <tr><td>Coolant</td><td>Inspect regularly, replace as needed</td><td>Subaru Super Coolant or equivalent</td></tr>
+        <tr><td>Transmission Fluid (AT)</td><td>Inspect; replace if contaminated</td><td>Some recommend 60k</td></tr>
+        <tr><td>Differential Oil</td><td>Inspect / replace periodically</td><td>Front & rear</td></tr>
+        <tr><td>Brake Fluid</td><td>Every 2-3 years</td><td>Hygroscopic</td></tr>
+        <tr><td>Air Filter</td><td>Inspect 15k, replace as needed</td><td>More often in dusty conditions</td></tr>
+        <tr><td>Tire Rotation</td><td>Every 7,500 miles</td><td>AWD requires matching tread</td></tr>
+      </table>
+      <div class="success">
+        Doing the timing belt service early (around 100k) with a complete kit (belt, tensioner, idlers, water pump, seals) is one of the best investments for this generation.
+      </div>
+    </div>
+  </div>
+
+  <!-- SYMPTOMS -->
+  <div id="symptoms" class="section">
+    <div class="card">
+      <h2>Symptom Diagnostic Wizard</h2>
+      <p>Select the primary symptom you're experiencing:</p>
+      <div class="symptom-list">
+        <button onclick="showSymptom('overheat')">Overheating / Coolant Loss</button>
+        <button onclick="showSymptom('misfire')">Rough Idle / Misfire / Check Engine Light</button>
+        <button onclick="showSymptom('noise')">Noises (knocking, squealing, clunking)</button>
+        <button onclick="showSymptom('vibration')">Vibration or Shudder</button>
+        <button onclick="showSymptom('brakes')">Brake Issues (soft pedal, noise, warning light)</button>
+        <button onclick="showSymptom('suspension')">Suspension / Handling Issues</button>
+        <button onclick="showSymptom('electrical')">Electrical / Warning Lights</button>
+        <button onclick="showSymptom('oil')">Oil Consumption or Leaks</button>
+      </div>
+      <div id="symptom-result" class="result"></div>
+    </div>
+  </div>
+
+  <!-- CODES -->
+  <div id="codes" class="section">
+    <div class="card">
+      <h2>Common Diagnostic Trouble Codes</h2>
+      <p>These cars can display codes on the odometer (see Manual Notes). Or use an OBD2 scanner.</p>
+      <input type="text" id="code-search" placeholder="Search code (e.g. P0420, P0301)" oninput="filterCodes()">
+      <div id="code-list">
+        <div class="code-btn" data-code="P0420"><strong>P0420</strong> – Catalyst System Efficiency Below Threshold<br><small>Most common on these cars. Check O2 sensors, exhaust leaks, catalytic converter.</small></div>
+        <div class="code-btn" data-code="P0300"><strong>P0300</strong> – Random/Multiple Misfire<br><small>Ignition coils, plugs, injectors, or compression (head gasket).</small></div>
+        <div class="code-btn" data-code="P0301"><strong>P0301-P0304</strong> – Cylinder Specific Misfire<br><small>Swap coils/plugs to isolate. Check compression.</small></div>
+        <div class="code-btn" data-code="P0171"><strong>P0171 / P0174</strong> – System Too Lean<br><small>Vacuum leak, MAF, fuel pressure, O2 sensor.</small></div>
+        <div class="code-btn" data-code="P0131"><strong>P0131</strong> – O2 Sensor Circuit Low Voltage (Bank 1 Sensor 1)<br><small>Front A/F sensor or wiring. Common.</small></div>
+        <div class="code-btn" data-code="P0128"><strong>P0128</strong> – Coolant Thermostat<br><small>Thermostat stuck open (fails to reach temp).</small></div>
+        <div class="code-btn" data-code="C0071"><strong>C0071</strong> – Steering Angle Sensor<br><small>VDC related. Calibration may be needed.</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMON ISSUES -->
+  <div id="common" class="section">
+    <div class="card">
+      <h2>Top Common Issues & Fixes</h2>
+      
+      <h3>1. Head Gasket Failure <span class="badge badge-high">High Priority</span></h3>
+      <p>Extremely common on EJ25 engines. Symptoms: coolant loss without visible leak, overheating, white exhaust smoke, milky oil, external oil/coolant seepage at head/block junction.</p>
+      <ul>
+        <li>Confirm with combustion gas test in coolant and compression/leakdown test.</li>
+        <li>Replace both sides. Use MLS gaskets (Subaru or quality aftermarket), new head bolts, resurface heads if needed.</li>
+        <li>Labor intensive (engine often stays in car or is pulled). Cost typically $1,500–$3,000+.</li>
+      </ul>
+
+      <h3>2. Timing Belt + Water Pump <span class="badge badge-high">Critical</span></h3>
+      <p>Must be replaced on schedule. Failure destroys the engine.</p>
+      <ul>
+        <li>Do complete kit: belt, tensioner, idlers, water pump, cam/crank seals.</li>
+        <li>Many YouTube guides exist for 2005-2009 Outback/Legacy.</li>
+      </ul>
+
+      <h3>3. Catalytic Converter / P0420 <span class="badge badge-med">Common</span></h3>
+      <p>Very frequent. Diagnose O2 sensors and exhaust leaks first before replacing the cat.</p>
+
+      <h3>4. Suspension Bushings & Control Arms <span class="badge badge-med">Common</span></h3>
+      <p>Rear especially. Symptoms: clunking over bumps, uneven tire wear, wandering.</p>
+      <ul>
+        <li>Inspect lower control arm bushings, trailing arm bushings, sway bar links.</li>
+      </ul>
+
+      <h3>5. CV Axle Boots <span class="badge badge-med">Common</span></h3>
+      <p>Torn boots lead to joint failure. Grease flinging is a classic sign. Replace axle or boot kit.</p>
+    </div>
+  </div>
+
+  <!-- MANUAL NOTES -->
+  <div id="manual" class="section">
+    <div class="card">
+      <h2>Service Manual Quick Reference</h2>
+      <p>The full 6,000+ page factory service manual is available. Key sections:</p>
+      <ul>
+        <li><strong>General Information</strong> – Specs, precautions, identification</li>
+        <li><strong>Periodic Maintenance (PM)</strong> – Schedules and procedures</li>
+        <li><strong>Engine (ME, FU, EC, IN, EX)</strong> – Mechanical, fuel, emissions</li>
+        <li><strong>Transmission</strong> – MT and AT procedures</li>
+        <li><strong>Chassis</strong> – Suspension, steering, brakes, ABS/VDC</li>
+        <li><strong>Body & Wiring</strong> – Electrical diagrams, SRS, HVAC</li>
+      </ul>
+      <div class="warning">
+        <strong>Reading DTCs without a scan tool (2005-2009):</strong><br>
+        Ignition ON (engine off) → Turn trip meter to "ODO" → Hold trip reset while turning ignition ON → Release → Cycle trip button to display codes for ECM (Pxxxx), TCM, ABS/VDC (Cxxxx). "----" means no codes.
+      </div>
+      <p><strong>Recommended Fluids (approximate):</strong></p>
+      <ul>
+        <li>Engine oil: 0W-20 or 5W-30 (check capacity ~4.2 qt with filter)</li>
+        <li>Coolant: Subaru Super Coolant (blue) or equivalent HOAT</li>
+        <li>ATF: Subaru ATF-HP or equivalent</li>
+        <li>Differential: Subaru Extra MT or 75W-90</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Special Tools Often Needed</h3>
+      <ul>
+        <li>Crankshaft socket / pulley holder</li>
+        <li>Camshaft sprocket tools</li>
+        <li>Compression tester & leakdown tester</li>
+        <li>OBD2 scanner capable of Subaru-specific data</li>
+      </ul>
+    </div>
+  </div>
+</main>
+<footer>
+  2005 Subaru Legacy/Outback Repair Companion • Based on factory service information and common owner experiences.<br>
+  Always follow proper safety procedures. This is a guide, not a substitute for professional diagnosis when needed.
+</footer>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector(`nav button[data-section="${id}"]`).classList.add('active');
+}
+
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => showSection(btn.dataset.section));
+});
+
+const symptoms = {
+  overheat: `
+    <h3>Overheating / Coolant Loss</h3>
+    <div class="danger"><strong>Possible Head Gasket Failure</strong> – Very common on these EJ25 engines.</div>
+    <ol>
+      <li>Check coolant level (cold). Look for external leaks (radiator, hoses, water pump, heater core).</li>
+      <li>Check for milky oil or oil in coolant.</li>
+      <li>Perform combustion gas test on cooling system.</li>
+      <li>Compression or leakdown test cylinders.</li>
+      <li>Thermostat and radiator fans should also be verified.</li>
+    </ol>
+    <p>If head gaskets are confirmed, plan for both sides + related seals while the engine is open.</p>
+  `,
+  misfire: `
+    <h3>Rough Idle / Misfire</h3>
+    <ol>
+      <li>Scan for codes (P030x series most common).</li>
+      <li>Swap ignition coils between cylinders to see if misfire moves.</li>
+      <li>Inspect spark plugs (gap, fouling, age).</li>
+      <li>Check for vacuum leaks (intake boots, PCV).</li>
+      <li>If no improvement, compression test – low compression on one or more cylinders can indicate head gasket or valve issues.</li>
+    </ol>
+  `,
+  noise: `
+    <h3>Noises</h3>
+    <ul>
+      <li><strong>Squealing:</strong> Drive belts or idlers.</li>
+      <li><strong>Ticking/knocking cold:</strong> Can be lifters/valves, or timing belt tensioner after service.</li>
+      <li><strong>Clunking over bumps:</strong> Suspension bushings, sway bar links, or CV joints.</li>
+      <li><strong>Grinding:</strong> Wheel bearings or brakes.</li>
+    </ul>
+  `,
+  vibration: `
+    <h3>Vibration or Shudder</h3>
+    <p>Common causes on these cars:</p>
+    <ul>
+      <li>Worn CV joints (especially on acceleration).</li>
+      <li>Unbalanced tires or worn suspension components.</li>
+      <li>Engine/transmission mounts.</li>
+      <li>Torque converter shudder (AT models) – fluid condition matters.</li>
+    </ul>
+  `,
+  brakes: `
+    <h3>Brake Issues</h3>
+    <ul>
+      <li>Soft pedal / long travel: Check fluid level, look for leaks (lines can rust), bleed system.</li>
+      <li>Warning light: Scan ABS/VDC codes. Wheel speed sensors are common.</li>
+      <li>Known issue: Rear brake lines can rust in some climates – inspect carefully.</li>
+    </ul>
+  `,
+  suspension: `
+    <h3>Suspension / Handling</h3>
+    <p>Rear control arm bushings and trailing arm bushings are frequent wear items. Symptoms include clunks, uneven tire wear, and poor handling. Visual inspection for cracks/tears in bushings is the first step.</p>
+  `,
+  electrical: `
+    <h3>Electrical / Warning Lights</h3>
+    <ul>
+      <li>Airbag light: Often seat sensors, clock spring, or connectors. Scan SRS codes carefully.</li>
+      <li>Check engine: Start with OBD2 scan.</li>
+      <li>These cars can display many codes on the odometer without a scan tool.</li>
+    </ul>
+  `,
+  oil: `
+    <h3>Oil Consumption or Leaks</h3>
+    <ul>
+      <li>External leaks: Valve cover gaskets, cam seals, oil pan, rear main (less common).</li>
+      <li>Consumption: Can be related to head gaskets (oil into coolant or vice versa) or PCV system.</li>
+      <li>Monitor level closely. Blue smoke = burning oil.</li>
+    </ul>
+  `
+};
+
+function showSymptom(key) {
+  document.getElementById('symptom-result').innerHTML = symptoms[key] || '<p>No detailed guide yet.</p>';
+}
+
+function filterCodes() {
+  const q = document.getElementById('code-search').value.toLowerCase();
+  document.querySelectorAll('.code-btn').forEach(el => {
+    const text = el.innerText.toLowerCase();
+    el.style.display = text.includes(q) ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>
