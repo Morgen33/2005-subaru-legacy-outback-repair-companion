@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2005 Subaru Legacy/Outback Repair Companion</title>
+<title>2005 Subaru Legacy GT Limited Repair Companion</title>
 <style>
   :root {
     --subaru-blue: #0033a0;
@@ -149,8 +149,8 @@
 </head>
 <body>
 <header>
-  <h1>2005 Subaru Legacy / Outback</h1>
-  <p>Repair Companion • BL/BP Chassis • USDM</p>
+  <h1>2005 Subaru Legacy GT Limited</h1>
+  <p>2.5L Turbo (EJ255) • BL Chassis • USDM</p>
 </header>
 <nav>
   <button class="active" data-section="overview">Overview</button>
@@ -165,27 +165,26 @@
   <div id="overview" class="section active">
     <div class="card">
       <h2>Vehicle Overview</h2>
-      <p><strong>Models:</strong> 2005 Subaru Legacy (BL sedan) and Outback (BP wagon)</p>
-      <p><strong>Engines:</strong></p>
-      <ul>
-        <li>2.5L EJ253 SOHC (most common, non-turbo)</li>
-        <li>2.5L turbo (Legacy GT / Outback XT)</li>
-        <li>3.0L EZ30 H6 (some Outback models)</li>
-      </ul>
-      <p><strong>Drivetrain:</strong> Symmetrical AWD standard</p>
+      <p><strong>Model:</strong> 2005 Subaru Legacy GT Limited (BL sedan)</p>
+      <p><strong>Engine:</strong> 2.5L EJ255 Turbo (typically VF40 turbo)</p>
+      <p><strong>Drivetrain:</strong> Symmetrical AWD</p>
       <div class="warning">
-        <strong>Critical Note:</strong> The 2.5L EJ25 engines are interference engines. A broken timing belt will bend valves. Replace timing belt + water pump + tensioners at recommended interval.
+        <strong>Critical Notes for EJ255 Turbo:</strong><br>
+        • Interference engine – timing belt failure bends valves.<br>
+        • Turbo oil starvation from clogged banjo bolt screens is a well-known failure mode. Remove screens and use short oil change intervals.<br>
+        • Frequent oil changes (every 3,000–4,000 miles with quality synthetic) are strongly recommended.
       </div>
     </div>
     <div class="card">
-      <h3>Known Reliability Notes</h3>
-      <p>Based on owner reports and NHTSA data, top problem areas include:</p>
+      <h3>Known Reliability Notes (Legacy GT Specific)</h3>
+      <p>Top issues on 2005 Legacy GT 2.5 turbo:</p>
       <ul>
-        <li>Head gaskets (EJ25 around 100-150k miles)</li>
-        <li>Suspension components (bushings, control arms)</li>
-        <li>Catalytic converters / O2 sensors (P0420)</li>
-        <li>CV joints and boots</li>
-        <li>Airbag system warnings</li>
+        <li>Turbo failure (oil starvation via banjo bolt screens, uppipe cat debris)</li>
+        <li>Timing belt / water pump (interference)</li>
+        <li>Boost leaks (intercooler, vacuum lines, BPV)</li>
+        <li>Valve cover gaskets (especially passenger side near turbo)</li>
+        <li>Head gaskets possible under high mileage or modified boost (less spontaneous than NA EJ25)</li>
+        <li>Suspension bushings and CV boots</li>
       </ul>
     </div>
   </div>
@@ -193,35 +192,31 @@
   <div id="ai" class="section">
     <div class="card">
       <h2>AI Mechanic</h2>
-      <p>Describe what’s wrong. Detailed responses for experienced techs, specialized for the 2005 Subaru Legacy / Outback (BL/BP).</p>
+      <p>Detailed responses specialized for the 2005 Legacy GT Limited 2.5 turbo (EJ255).</p>
       <div id="chat-box"></div>
-      <textarea id="chat-input" rows="3" placeholder="e.g. Overheating, coolant loss, no external leaks, 140k miles..."></textarea>
+      <textarea id="chat-input" rows="3" placeholder="e.g. Loss of boost, whining under load, oil consumption, 120k miles..."></textarea>
       <button onclick="sendChat()" style="width:100%; padding:0.8rem; background:var(--subaru-blue); color:white; border:none; border-radius:8px; font-weight:600; cursor:pointer;">Ask the AI Mechanic</button>
       <div class="warning" style="margin-top:1rem;">
-        Detailed guidance based on factory procedures and common failures for this generation. Always confirm with proper diagnostics and the full service manual.
+        Specialized for EJ255 turbo. Always confirm with proper diagnostics and the full service manual.
       </div>
     </div>
   </div>
 
   <div id="maintenance" class="section">
     <div class="card">
-      <h2>Maintenance Schedule (US, Normal Conditions)</h2>
-      <p>Intervals are approximate. Always refer to the official schedule for your exact model and conditions.</p>
+      <h2>Maintenance Schedule (GT Turbo Emphasis)</h2>
       <table>
         <tr><th>Item</th><th>Interval</th><th>Notes</th></tr>
-        <tr><td>Engine Oil & Filter</td><td>Every 7,500 miles / 7.5 months</td><td>2.5L. Use Subaru-spec oil.</td></tr>
-        <tr><td>Spark Plugs</td><td>~30,000 miles (2.5 non-turbo)</td><td>Iridium recommended</td></tr>
-        <tr><td>Timing Belt + Water Pump</td><td>105,000 miles / 105 months</td><td><strong>Critical – Interference engine</strong></td></tr>
-        <tr><td>Drive Belts</td><td>Inspect 30k, replace ~105k</td><td></td></tr>
-        <tr><td>Coolant</td><td>Inspect regularly, replace as needed</td><td>Subaru Super Coolant or equivalent</td></tr>
-        <tr><td>Transmission Fluid (AT)</td><td>Inspect; replace if contaminated</td><td>Some recommend 60k</td></tr>
-        <tr><td>Differential Oil</td><td>Inspect / replace periodically</td><td>Front & rear</td></tr>
-        <tr><td>Brake Fluid</td><td>Every 2-3 years</td><td>Hygroscopic</td></tr>
-        <tr><td>Air Filter</td><td>Inspect 15k, replace as needed</td><td>More often in dusty conditions</td></tr>
-        <tr><td>Tire Rotation</td><td>Every 7,500 miles</td><td>AWD requires matching tread</td></tr>
+        <tr><td>Engine Oil & Filter</td><td>Every 3,000–4,000 miles</td><td>Critical for turbo. Quality synthetic. Remove banjo bolt screens.</td></tr>
+        <tr><td>Timing Belt + Water Pump</td><td>105,000 miles / 105 months</td><td><strong>Interference engine – do full kit</strong></td></tr>
+        <tr><td>Spark Plugs</td><td>~30,000 miles</td><td>Iridium recommended for turbo</td></tr>
+        <tr><td>Banjo Bolt Screens</td><td>Remove at first opportunity</td><td>Major turbo longevity improvement</td></tr>
+        <tr><td>Coolant</td><td>Inspect regularly</td><td>Subaru Super Coolant</td></tr>
+        <tr><td>Differential Oil</td><td>Periodic</td><td>Front & rear</td></tr>
+        <tr><td>Brake Fluid</td><td>Every 2-3 years</td><td></td></tr>
       </table>
       <div class="success">
-        Doing the timing belt service early (around 100k) with a complete kit (belt, tensioner, idlers, water pump, seals) is one of the best investments for this generation.
+        Removing the turbo oil feed banjo bolt screen(s) and sticking to short oil change intervals is one of the best things you can do for a 2005 Legacy GT.
       </div>
     </div>
   </div>
@@ -229,16 +224,13 @@
   <div id="symptoms" class="section">
     <div class="card">
       <h2>Symptom Diagnostic Wizard</h2>
-      <p>Select the primary symptom you're experiencing:</p>
       <div class="symptom-list">
+        <button onclick="showSymptom('turbo')">Loss of Boost / Turbo Issues</button>
         <button onclick="showSymptom('overheat')">Overheating / Coolant Loss</button>
-        <button onclick="showSymptom('misfire')">Rough Idle / Misfire / Check Engine Light</button>
-        <button onclick="showSymptom('noise')">Noises (knocking, squealing, clunking)</button>
-        <button onclick="showSymptom('vibration')">Vibration or Shudder</button>
-        <button onclick="showSymptom('brakes')">Brake Issues (soft pedal, noise, warning light)</button>
-        <button onclick="showSymptom('suspension')">Suspension / Handling Issues</button>
-        <button onclick="showSymptom('electrical')">Electrical / Warning Lights</button>
+        <button onclick="showSymptom('misfire')">Rough Idle / Misfire / Low Power</button>
+        <button onclick="showSymptom('noise')">Noises (whining, clunking, etc.)</button>
         <button onclick="showSymptom('oil')">Oil Consumption or Leaks</button>
+        <button onclick="showSymptom('suspension')">Suspension / Handling</button>
       </div>
       <div id="symptom-result" class="result"></div>
     </div>
@@ -247,86 +239,45 @@
   <div id="codes" class="section">
     <div class="card">
       <h2>Common Diagnostic Trouble Codes</h2>
-      <p>These cars can display codes on the odometer (see Manual Notes). Or use an OBD2 scanner.</p>
       <input type="text" id="code-search" placeholder="Search code (e.g. P0420, P0301)" oninput="filterCodes()">
       <div id="code-list">
-        <div class="code-btn" data-code="P0420"><strong>P0420</strong> – Catalyst System Efficiency Below Threshold<br><small>Most common on these cars. Check O2 sensors, exhaust leaks, catalytic converter.</small></div>
-        <div class="code-btn" data-code="P0300"><strong>P0300</strong> – Random/Multiple Misfire<br><small>Ignition coils, plugs, injectors, or compression (head gasket).</small></div>
-        <div class="code-btn" data-code="P0301"><strong>P0301-P0304</strong> – Cylinder Specific Misfire<br><small>Swap coils/plugs to isolate. Check compression.</small></div>
-        <div class="code-btn" data-code="P0171"><strong>P0171 / P0174</strong> – System Too Lean<br><small>Vacuum leak, MAF, fuel pressure, O2 sensor.</small></div>
-        <div class="code-btn" data-code="P0131"><strong>P0131</strong> – O2 Sensor Circuit Low Voltage (Bank 1 Sensor 1)<br><small>Front A/F sensor or wiring. Common.</small></div>
-        <div class="code-btn" data-code="P0128"><strong>P0128</strong> – Coolant Thermostat<br><small>Thermostat stuck open (fails to reach temp).</small></div>
-        <div class="code-btn" data-code="C0071"><strong>C0071</strong> – Steering Angle Sensor<br><small>VDC related. Calibration may be needed.</small></div>
+        <div class="code-btn"><strong>P0420</strong> – Catalyst efficiency (check exhaust leaks, sensors, uppipe)</div>
+        <div class="code-btn"><strong>P0300-P0304</strong> – Misfire (coils, plugs, compression, boost leak)</div>
+        <div class="code-btn"><strong>P0011 / P0021</strong> – AVCS timing (can relate to oil pressure/turbo oil issues)</div>
+        <div class="code-btn"><strong>P0171</strong> – System too lean (boost leak, vacuum leak, MAF)</div>
       </div>
     </div>
   </div>
 
   <div id="common" class="section">
     <div class="card">
-      <h2>Top Common Issues & Fixes</h2>
-      <h3>1. Head Gasket Failure <span class="badge badge-high">High Priority</span></h3>
-      <p>Extremely common on EJ25 engines. Symptoms: coolant loss without visible leak, overheating, white exhaust smoke, milky oil, external oil/coolant seepage at head/block junction.</p>
-      <ul>
-        <li>Confirm with combustion gas test in coolant and compression/leakdown test.</li>
-        <li>Replace both sides. Use MLS gaskets (Subaru or quality aftermarket), new head bolts, resurface heads if needed.</li>
-        <li>Labor intensive (engine often stays in car or is pulled). Cost typically $1,500–$3,000+.</li>
-      </ul>
+      <h2>Top Common Issues for 2005 Legacy GT</h2>
+      <h3>1. Turbo Failure (Oil Starvation) <span class="badge badge-high">Critical</span></h3>
+      <p>Clogged banjo bolt screens restrict oil to the turbo. Symptoms: whining, loss of boost, blue/gray smoke, metal in oil. Prevention: remove screens, short oil changes. If failed, inspect for debris in engine.</p>
       <h3>2. Timing Belt + Water Pump <span class="badge badge-high">Critical</span></h3>
-      <p>Must be replaced on schedule. Failure destroys the engine.</p>
-      <ul>
-        <li>Do complete kit: belt, tensioner, idlers, water pump, cam/crank seals.</li>
-        <li>Many YouTube guides exist for 2005-2009 Outback/Legacy.</li>
-      </ul>
-      <h3>3. Catalytic Converter / P0420 <span class="badge badge-med">Common</span></h3>
-      <p>Very frequent. Diagnose O2 sensors and exhaust leaks first before replacing the cat.</p>
-      <h3>4. Suspension Bushings & Control Arms <span class="badge badge-med">Common</span></h3>
-      <p>Rear especially. Symptoms: clunking over bumps, uneven tire wear, wandering.</p>
-      <ul>
-        <li>Inspect lower control arm bushings, trailing arm bushings, sway bar links.</li>
-      </ul>
-      <h3>5. CV Axle Boots <span class="badge badge-med">Common</span></h3>
-      <p>Torn boots lead to joint failure. Grease flinging is a classic sign. Replace axle or boot kit.</p>
+      <p>Interference engine. Full kit (belt, tensioner, idlers, water pump, seals) at ~105k.</p>
+      <h3>3. Boost Leaks <span class="badge badge-med">Common</span></h3>
+      <p>Intercooler connections, vacuum lines, BPV. Smoke test recommended. Causes poor power and lean conditions.</p>
+      <h3>4. Valve Cover Gaskets <span class="badge badge-med">Common</span></h3>
+      <p>Especially passenger side near turbo heat. Oil leaks onto exhaust.</p>
+      <h3>5. Uppipe Cat Debris <span class="badge badge-med">05-06 specific</span></h3>
+      <p>Pre-turbo cat can break up and damage turbo. Many replace with catless uppipe.</p>
     </div>
   </div>
 
   <div id="manual" class="section">
     <div class="card">
       <h2>Service Manual Quick Reference</h2>
-      <p>The full 6,000+ page factory service manual is available. Key sections:</p>
-      <ul>
-        <li><strong>General Information</strong> – Specs, precautions, identification</li>
-        <li><strong>Periodic Maintenance (PM)</strong> – Schedules and procedures</li>
-        <li><strong>Engine (ME, FU, EC, IN, EX)</strong> – Mechanical, fuel, emissions</li>
-        <li><strong>Transmission</strong> – MT and AT procedures</li>
-        <li><strong>Chassis</strong> – Suspension, steering, brakes, ABS/VDC</li>
-        <li><strong>Body & Wiring</strong> – Electrical diagrams, SRS, HVAC</li>
-      </ul>
       <div class="warning">
         <strong>Reading DTCs without a scan tool (2005-2009):</strong><br>
-        Ignition ON (engine off) → Turn trip meter to "ODO" → Hold trip reset while turning ignition ON → Release → Cycle trip button to display codes for ECM (Pxxxx), TCM, ABS/VDC (Cxxxx). "----" means no codes.
+        Ignition ON (engine off) → Trip meter to ODO → Hold trip reset while turning ignition ON → Release → Cycle trip button for codes.
       </div>
-      <p><strong>Recommended Fluids (approximate):</strong></p>
-      <ul>
-        <li>Engine oil: 0W-20 or 5W-30 (check capacity ~4.2 qt with filter)</li>
-        <li>Coolant: Subaru Super Coolant (blue) or equivalent HOAT</li>
-        <li>ATF: Subaru ATF-HP or equivalent</li>
-        <li>Differential: Subaru Extra MT or 75W-90</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Special Tools Often Needed</h3>
-      <ul>
-        <li>Crankshaft socket / pulley holder</li>
-        <li>Camshaft sprocket tools</li>
-        <li>Compression tester & leakdown tester</li>
-        <li>OBD2 scanner capable of Subaru-specific data</li>
-      </ul>
+      <p><strong>Recommended for EJ255:</strong> Quality synthetic oil, short intervals, banjo screens removed.</p>
     </div>
   </div>
 </main>
 <footer>
-  2005 Subaru Legacy/Outback Repair Companion • Based on factory service information and common owner experiences.<br>
-  Always follow proper safety procedures. This is a guide, not a substitute for professional diagnosis when needed.
+  2005 Subaru Legacy GT Limited (EJ255 Turbo) Repair Companion • Always follow proper safety procedures.
 </footer>
 
 <script>
@@ -336,20 +287,17 @@ function showSection(id) {
   document.getElementById(id).classList.add('active');
   document.querySelector(`nav button[data-section="${id}"]`).classList.add('active');
 }
-
 document.querySelectorAll('nav button').forEach(btn => {
   btn.addEventListener('click', () => showSection(btn.dataset.section));
 });
 
 const symptoms = {
-  overheat: `<h3>Overheating / Coolant Loss</h3><div class="danger"><strong>Possible Head Gasket Failure</strong> – Very common on these EJ25 engines.</div><ol><li>Check coolant level (cold). Look for external leaks (radiator, hoses, water pump, heater core).</li><li>Check for milky oil or oil in coolant.</li><li>Perform combustion gas test on cooling system.</li><li>Compression or leakdown test cylinders.</li><li>Thermostat and radiator fans should also be verified.</li></ol><p>If head gaskets are confirmed, plan for both sides + related seals while the engine is open.</p>`,
-  misfire: `<h3>Rough Idle / Misfire</h3><ol><li>Scan for codes (P030x series most common).</li><li>Swap ignition coils between cylinders to see if misfire moves.</li><li>Inspect spark plugs (gap, fouling, age).</li><li>Check for vacuum leaks (intake boots, PCV).</li><li>If no improvement, compression test – low compression on one or more cylinders can indicate head gasket or valve issues.</li></ol>`,
-  noise: `<h3>Noises</h3><ul><li><strong>Squealing:</strong> Drive belts or idlers.</li><li><strong>Ticking/knocking cold:</strong> Can be lifters/valves, or timing belt tensioner after service.</li><li><strong>Clunking over bumps:</strong> Suspension bushings, sway bar links, or CV joints.</li><li><strong>Grinding:</strong> Wheel bearings or brakes.</li></ul>`,
-  vibration: `<h3>Vibration or Shudder</h3><p>Common causes on these cars:</p><ul><li>Worn CV joints (especially on acceleration).</li><li>Unbalanced tires or worn suspension components.</li><li>Engine/transmission mounts.</li><li>Torque converter shudder (AT models) – fluid condition matters.</li></ul>`,
-  brakes: `<h3>Brake Issues</h3><ul><li>Soft pedal / long travel: Check fluid level, look for leaks (lines can rust), bleed system.</li><li>Warning light: Scan ABS/VDC codes. Wheel speed sensors are common.</li><li>Known issue: Rear brake lines can rust in some climates – inspect carefully.</li></ul>`,
-  suspension: `<h3>Suspension / Handling</h3><p>Rear control arm bushings and trailing arm bushings are frequent wear items. Symptoms include clunks, uneven tire wear, and poor handling. Visual inspection for cracks/tears in bushings is the first step.</p>`,
-  electrical: `<h3>Electrical / Warning Lights</h3><ul><li>Airbag light: Often seat sensors, clock spring, or connectors. Scan SRS codes carefully.</li><li>Check engine: Start with OBD2 scan.</li><li>These cars can display many codes on the odometer without a scan tool.</li></ul>`,
-  oil: `<h3>Oil Consumption or Leaks</h3><ul><li>External leaks: Valve cover gaskets, cam seals, oil pan, rear main (less common).</li><li>Consumption: Can be related to head gaskets (oil into coolant or vice versa) or PCV system.</li><li>Monitor level closely. Blue smoke = burning oil.</li></ul>`
+  turbo: `<h3>Loss of Boost / Turbo Issues</h3><div class="danger"><strong>Common on EJ255 – check oil supply first</strong></div><ol><li>Inspect banjo bolt screens (oil feed to turbo) for clogging.</li><li>Check for boost leaks (smoke test intercooler, hoses, BPV, vacuum lines).</li><li>Listen for unusual whining or grinding under boost.</li><li>Check oil for metal particles.</li><li>Inspect uppipe for cat debris (05-06 models).</li></ol>`,
+  overheat: `<h3>Overheating / Coolant Loss</h3><p>Less common spontaneous HG failure than NA, but still possible. Rule out external leaks, water pump, thermostat. Combustion gas test if suspicious.</p>`,
+  misfire: `<h3>Rough Idle / Low Power / Misfire</h3><ol><li>Check for boost leaks and vacuum leaks.</li><li>Swap coils, inspect plugs.</li><li>Compression test if needed.</li><li>Clean throttle body / idle relearn.</li></ol>`,
+  noise: `<h3>Noises</h3><ul><li>Whining under boost: turbo bearings or oil starvation.</li><li>Clunking: suspension bushings or CV.</li><li>Squealing: belts/idlers.</li></ul>`,
+  oil: `<h3>Oil Consumption / Leaks</h3><p>Valve cover gaskets common (passenger side). Turbo seals if failing. Check for external leaks and monitor level closely with short change intervals.</p>`,
+  suspension: `<h3>Suspension</h3><p>Control arm and trailing arm bushings wear. Visual inspection and pry bar test. Alignment after replacement.</p>`
 };
 
 function showSymptom(key) {
@@ -359,20 +307,16 @@ function showSymptom(key) {
 function filterCodes() {
   const q = document.getElementById('code-search').value.toLowerCase();
   document.querySelectorAll('.code-btn').forEach(el => {
-    const text = el.innerText.toLowerCase();
-    el.style.display = text.includes(q) ? 'block' : 'none';
+    el.style.display = el.innerText.toLowerCase().includes(q) ? 'block' : 'none';
   });
 }
 
 const knowledge = {
-  headgasket: `HEAD GASKET FAILURE (EJ25 2.5L SOHC) – Extremely common on 2005 Legacy/Outback around 100-150k miles.\n\nSymptoms:\n- Coolant loss with no visible external leak\n- Overheating (especially under load or after warmup)\n- White exhaust smoke / sweet smell\n- Milky oil or oil in coolant\n- External seepage at head/block mating surface (oil or coolant)\n\nDiagnosis:\n1. Pressure test cooling system cold and hot.\n2. Combustion gas test (block tester) on coolant – positive result is definitive for internal leak.\n3. Compression test all cylinders (spec typically 142-171 psi, max variation ~14 psi). Low on adjacent cylinders often points to HG.\n4. Leak-down test if compression is marginal.\n5. Inspect for external leaks at head gaskets, water pump, radiator, hoses.\n\nRepair notes for experienced techs:\n- Do both banks. The other side is usually next.\n- Use MLS gaskets (OEM Subaru or quality equivalent like Fel-Pro).\n- Replace all head bolts (torque-to-yield).\n- Check/resurface heads if warpage exceeds spec (usually 0.05 mm).\n- Replace cam seals, valve cover gaskets, and any related seals while open.\n- Timing belt service is strongly recommended at the same time.\n- Proper surface prep and torque sequence is critical for longevity.`,
-  timing: `TIMING BELT + WATER PUMP (EJ25 interference engine)\n\nInterval: 105,000 miles or 105 months (US). Do not stretch it.\n\nCritical: Interference engine. Belt failure = bent valves and major engine damage.\n\nRecommended full kit:\n- Timing belt\n- Hydraulic tensioner\n- Idler pulleys\n- Water pump (do it now – labor is already there)\n- Camshaft seals and crankshaft seal\n- Thermostat (optional but smart)\n\nKey procedure notes:\n- Align marks carefully (crank at TDC, cam sprockets).\n- Tensioner must be properly set and locked before final assembly.\n- Many shops and DIYers do this with the engine in the car; some prefer engine-out for cleaner access.\n- After install, rotate engine by hand at least two full revolutions and recheck marks.\n- Special tools: crankshaft socket/holder and cam sprocket tools make the job cleaner.`,
-  p0420: `P0420 – Catalyst System Efficiency Below Threshold (Bank 1)\n\nExtremely common on 2005-2009 Outbacks/Legacys with the EJ25.\n\nDiagnostic order (do not jump straight to the cat):\n1. Check for exhaust leaks upstream of the cat (manifold gaskets, flex pipe, O2 sensor ports).\n2. Verify front A/F sensor and rear O2 sensor operation with live data (response time, voltage swing).\n3. Look for misfires or rich/lean conditions that can kill a cat.\n4. Confirm fuel trims are normal.\n5. Only then consider catalytic converter replacement.\n\nNotes:\n- Front sensor is Air/Fuel (A/F) ratio sensor, not traditional zirconia O2.\n- Exhaust leaks are a very frequent root cause on these cars.\n- Aftermarket cats vary widely in quality; OEM or high-quality is preferred for longevity.`,
-  misfire: `MISFIRE DIAGNOSIS (P0300 / P0301-P0304)\n\nCommon causes on EJ25:\n1. Ignition coils – swap coils between cylinders. If the misfire moves, replace the coil.\n2. Spark plugs – inspect for wear, carbon, oil fouling, or incorrect gap. Iridium plugs preferred.\n3. Fuel injectors – listen with stethoscope or use noid light / resistance check.\n4. Vacuum leaks – intake boots, PCV hose, throttle body gasket.\n5. Compression – low or uneven compression often indicates head gasket or valve issue (very common here).\n\nAdditional:\n- Check for oil in plug wells (valve cover gasket).\n- Verify timing belt is not jumped (rare if recently serviced, but possible).\n- Live data: look at misfire counts per cylinder if available.`,
-  suspension: `SUSPENSION ISSUES (very common on BP Outback)\n\nFrequent wear items:\n- Rear lower control arm bushings\n- Trailing arm bushings\n- Sway bar end links and bushings\n- Front lower control arm bushings\n\nSymptoms:\n- Clunking or knocking over bumps\n- Uneven tire wear (especially inner/outer edges)\n- Wandering or vague handling\n- Vibration at certain speeds\n\nInspection:\n- Visual check for cracked, torn, or separated bushings.\n- Pry bar test for excess movement.\n- Check ball joints and tie rod ends as well.\n\nRepair:\n- Many prefer replacing entire control arms (bushings pressed in) rather than bushings alone for reliability.\n- Alignment is required after any control arm work.`,
-  cv: `CV AXLES / BOOTS\n\nCommon failure:\n- Outer CV boots tear → grease escapes → joint fails quickly.\n- You’ll see grease flinging onto the underbody and wheel wells.\n\nSymptoms of bad joint:\n- Clicking or popping on turns (especially under acceleration)\n- Vibration on acceleration\n\nRepair options:\n- Full axle replacement (most common and reliable)\n- Boot kit if joint is still good (more labor, riskier)\n\nNotes:\n- These cars have four CV axles (front and rear on AWD).\n- After replacement, check for proper seating and torque of axle nuts (high torque, usually with stake or cotter).`,
-  overheat: `OVERHEATING / COOLANT LOSS DIAGNOSTIC TREE\n\n1. External leaks first:\n   - Radiator, hoses, water pump weep hole, heater core, coolant reservoir.\n   - Water pump failure is common when timing belt is overdue.\n\n2. Internal leak (head gasket) – most common on EJ25:\n   - Combustion gas test on coolant.\n   - Compression / leak-down.\n   - Oil/coolant mixing.\n\n3. Other:\n   - Thermostat stuck closed or open.\n   - Radiator fans not operating (check relays, sensors, wiring).\n   - Low coolant level from prior leak.\n\nPriority on these cars: Assume head gasket until proven otherwise if there’s coolant loss with no external leak.`,
-  default: `I specialize in the 2005 Subaru Legacy and Outback (BL/BP chassis).\n\nKey known issues for experienced techs:\n- EJ25 head gaskets (very high failure rate)\n- Timing belt / water pump (interference engine)\n- P0420 catalyst codes (often exhaust leaks or sensors)\n- Rear suspension bushings\n- CV boots/joints\n- Airbag / SRS warnings\n\nGive me symptoms, codes, mileage, engine type (2.5 NA, turbo, or 3.0), and any recent work, and I’ll give detailed diagnostic steps and repair notes.`
+  turbo: `TURBO ISSUES (EJ255 / VF40 typical on 2005 Legacy GT)\n\nMajor known failure mode: Oil starvation from clogged banjo bolt mesh screens in the turbo oil feed (and sometimes AVCS).\n\nSymptoms:\n- High-pitched whining or grinding under boost\n- Loss of power / boost falls off\n- Blue or gray smoke\n- Metal glitter in oil\n- Possible limp mode or related AVCS codes (P0011/P0021)\n\nPrevention / Inspection:\n1. Remove the banjo bolt screens (common and recommended mod for longevity).\n2. Short oil change intervals (3k-4k miles) with quality synthetic.\n3. Larger capacity oil filter if desired.\n4. Check oil for metal after any turbo noise.\n\nOther turbo-related:\n- 05-06 uppipe cats can break up and send debris into the turbo. Many replace with catless uppipe.\n- Boost leaks: intercooler end tanks, couplings, vacuum lines, BPV diaphragm. Smoke test is best.\n- Wastegate actuator or solenoid issues can cause over/under boost.\n\nIf turbo has already failed, inspect bearings and engine oil system for debris before installing a new one.`,
+  timing: `TIMING BELT (EJ255 interference)\n\nSame critical interval (~105k miles). Full kit strongly recommended: belt, tensioner, idlers, water pump, cam/crank seals.\n\nInterference engine – belt failure = bent valves.\n\nDo it with proper tools and mark alignment carefully. Rotate by hand after install to confirm marks.`,
+  headgasket: `HEAD GASKETS on EJ255 Turbo\n\nLess prone to spontaneous failure than the NA EJ253, but still occur especially at higher mileage or with elevated boost/modifications.\n\nDiagnosis same as NA: combustion gas test, compression, external seepage, coolant loss.\n\nIf doing them: MLS gaskets, new head bolts (or ARP studs preferred by many), check head flatness, do timing belt at the same time.`,
+  boost: `BOOST LEAKS / LOW POWER\n\nVery common cause of poor performance on these cars.\n\nCheck:\n- Intercooler couplings and end tanks\n- Turbo inlet and outlet\n- Vacuum lines (especially wastegate and BPV)\n- BPV / diverter valve diaphragm\n- Throttle body gasket\n\nSmoke test is the most reliable way to find them. Also clean throttle body and do idle relearn if idle is rough.`,
+  default: `Specialized for 2005 Subaru Legacy GT Limited with EJ255 2.5L turbo.\n\nKey focus areas:\n- Turbo oil supply (banjo screens)\n- Timing belt service\n- Boost leaks\n- Valve cover leaks\n- Short oil change intervals\n\nDescribe symptoms, codes, mileage, any modifications, and recent work for detailed steps.`
 };
 
 function addMsg(text, isUser) {
@@ -394,27 +338,23 @@ function sendChat() {
   const lower = text.toLowerCase();
   let reply = knowledge.default;
 
-  if (lower.match(/overheat|coolant|head gasket|headgasket|losing coolant|milky oil|white smoke/)) {
-    reply = knowledge.headgasket + "\n\n" + knowledge.overheat;
-  } else if (lower.match(/timing|belt|water pump|tensioner/)) {
+  if (lower.match(/turbo|boost|whine|whining|banjo|vf40|power loss|underboost/)) {
+    reply = knowledge.turbo + "\n\n" + knowledge.boost;
+  } else if (lower.match(/timing|belt|water pump/)) {
     reply = knowledge.timing;
-  } else if (lower.match(/p0420|catalyst|cat |o2 sensor|af sensor|a\/f/)) {
-    reply = knowledge.p0420;
-  } else if (lower.match(/misfire|rough idle|p030|check engine|coil|spark plug/)) {
-    reply = knowledge.misfire;
-  } else if (lower.match(/clunk|suspension|bushing|control arm|trailing|handling|tire wear/)) {
-    reply = knowledge.suspension;
-  } else if (lower.match(/cv|axle|grease|clicking|popping/)) {
-    reply = knowledge.cv;
-  } else if (lower.match(/noise|squeal|tick|knock|grind/)) {
-    reply = "NOISE DIAGNOSIS:\n\n- Squealing / chirping: Accessory drive belts, idler pulleys, or tensioner.\n- Cold ticking or knocking: Valve train (check lash if applicable), or hydraulic tensioner after recent timing belt job.\n- Clunking over bumps: Rear control arm / trailing arm bushings, sway bar links, or CV joints.\n- Grinding: Wheel bearings (especially rear) or brake pads/rotors.\n- Rattle from underbody: Heat shields (common) or exhaust components.\n\nProvide more details (when it happens, speed, temperature, location) for tighter diagnosis.";
+  } else if (lower.match(/head gasket|headgasket|overheat|coolant loss|milky/)) {
+    reply = knowledge.headgasket;
+  } else if (lower.match(/leak|boost leak|smoke test|intercooler|bpv|vacuum/)) {
+    reply = knowledge.boost;
+  } else if (lower.match(/oil|consumption|valve cover|leak/)) {
+    reply = "Oil issues on EJ255:\n- Valve cover gaskets (passenger side especially common due to turbo heat)\n- Turbo seals if failing\n- Always use short intervals and quality oil\n- Check for metal in oil if any turbo noise present";
   }
 
-  setTimeout(() => addMsg(reply, false), 500);
+  setTimeout(() => addMsg(reply, false), 400);
 }
 
 setTimeout(() => {
-  addMsg("AI Mechanic ready for the 2005 Subaru Legacy/Outback.\n\nI’m set up for detailed responses. Tell me symptoms, codes, mileage, or what you’re diagnosing and I’ll give specific steps, common failure points, and repair notes.", false);
+  addMsg("AI Mechanic ready for the 2005 Legacy GT Limited (EJ255 2.5 turbo).\n\nFocus is on turbo oil supply, boost system, timing belt, and related issues. Tell me what’s going on.", false);
 }, 300);
 </script>
 </body>
