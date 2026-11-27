@@ -103,13 +103,14 @@
     cursor: pointer;
   }
   .symptom-list button:hover, .code-btn:hover { background: #e9ecef; }
-  input, select {
+  input, select, textarea {
     width: 100%;
     padding: 0.7rem;
     border: 1px solid #ccc;
     border-radius: 8px;
     margin: 0.5rem 0;
     font-size: 1rem;
+    font-family: inherit;
   }
   .result { margin-top: 1rem; }
   .badge {
@@ -129,6 +130,18 @@
     color: var(--muted);
     font-size: 0.85rem;
   }
+  #chat-box {
+    height: 320px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+    background: #fafafa;
+    margin-bottom: 0.5rem;
+  }
+  .msg { margin: 0.5rem 0; padding: 0.6rem 0.8rem; border-radius: 12px; max-width: 85%; }
+  .msg.user { background: var(--subaru-blue); color: white; margin-left: auto; }
+  .msg.ai { background: white; border: 1px solid #eee; }
   @media (min-width: 600px) {
     header h1 { font-size: 2rem; }
   }
@@ -141,6 +154,7 @@
 </header>
 <nav>
   <button class="active" data-section="overview">Overview</button>
+  <button data-section="ai">AI Mechanic</button>
   <button data-section="maintenance">Maintenance</button>
   <button data-section="symptoms">Symptoms</button>
   <button data-section="codes">DTC Codes</button>
@@ -174,6 +188,20 @@
         <li>CV joints and boots</li>
         <li>Airbag system warnings</li>
       </ul>
+    </div>
+  </div>
+
+  <!-- AI MECHANIC -->
+  <div id="ai" class="section">
+    <div class="card">
+      <h2>AI Mechanic</h2>
+      <p>Describe what’s wrong with the car. This assistant is specialized for the 2005 Subaru Legacy / Outback.</p>
+      <div id="chat-box"></div>
+      <textarea id="chat-input" rows="3" placeholder="e.g. My car is overheating and losing coolant..."></textarea>
+      <button onclick="sendChat()" style="width:100%; padding:0.8rem; background:var(--subaru-blue); color:white; border:none; border-radius:8px; font-weight:600; cursor:pointer;">Ask the AI Mechanic</button>
+      <div class="warning" style="margin-top:1rem;">
+        Answers are based on known common issues for this specific generation. Always verify with the factory manual and proper diagnostics.
+      </div>
     </div>
   </div>
 
@@ -408,6 +436,61 @@ function filterCodes() {
     el.style.display = text.includes(q) ? 'block' : 'none';
   });
 }
+
+// AI Chat knowledge base specialized for 2005 Subaru Legacy/Outback
+const knowledge = {
+  headgasket: "Head gasket failure is extremely common on the 2.5L EJ25 in these cars (often around 100-150k miles). Symptoms: coolant loss with no external leak, overheating, white smoke, milky oil, external seepage at the head/block. Diagnose with combustion gas test in the coolant and compression/leakdown. Replace both sides with MLS gaskets, new head bolts, and consider resurfacing heads.",
+  timing: "The timing belt must be replaced at ~105,000 miles. These are interference engines — if the belt breaks, valves will bend. Always do a full kit: belt, tensioner, idlers, water pump, and seals.",
+  p0420: "P0420 (catalyst efficiency) is one of the most common codes on 2005 Outbacks. Check for exhaust leaks, bad O2/A/F sensors, and only replace the catalytic converter after ruling those out.",
+  misfire: "Misfires (P030x) are often ignition coils or spark plugs. Swap coils to see if the misfire moves. Also check plugs and compression — low compression can point to head gaskets.",
+  suspension: "Rear control arm bushings and trailing arm bushings wear out frequently. Causes clunking over bumps, uneven tire wear, and wandering. Inspect visually for cracks.",
+  cv: "Torn CV boots are common. You’ll see grease flinging onto the undercarriage. Replace the axle or install a boot kit before the joint fails.",
+  overheat: "Overheating + coolant loss on these cars is most often head gaskets. Rule out external leaks (hoses, radiator, water pump) first, then do a combustion gas test.",
+  default: "I specialize in the 2005 Subaru Legacy and Outback (BL/BP). Common issues include head gaskets on the EJ25, timing belt service, P0420 catalyst codes, suspension bushings, and CV joints. Describe the symptoms, mileage, any warning lights, or codes and I’ll give specific advice."
+};
+
+function addMsg(text, isUser) {
+  const box = document.getElementById('chat-box');
+  const div = document.createElement('div');
+  div.className = 'msg ' + (isUser ? 'user' : 'ai');
+  div.innerHTML = text.replace(/\n/g, '<br>');
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  addMsg(text, true);
+  input.value = '';
+
+  const lower = text.toLowerCase();
+  let reply = knowledge.default;
+
+  if (lower.includes('overheat') || lower.includes('coolant') || lower.includes('head gasket') || lower.includes('losing coolant')) {
+    reply = knowledge.headgasket + "\n\n" + knowledge.overheat;
+  } else if (lower.includes('timing') || lower.includes('belt') || lower.includes('water pump')) {
+    reply = knowledge.timing;
+  } else if (lower.includes('p0420') || lower.includes('catalyst') || lower.includes('cat ')) {
+    reply = knowledge.p0420;
+  } else if (lower.includes('misfire') || lower.includes('rough idle') || lower.includes('p030') || lower.includes('check engine')) {
+    reply = knowledge.misfire;
+  } else if (lower.includes('clunk') || lower.includes('suspension') || lower.includes('bushing') || lower.includes('control arm')) {
+    reply = knowledge.suspension;
+  } else if (lower.includes('cv') || lower.includes('axle') || lower.includes('grease')) {
+    reply = knowledge.cv;
+  } else if (lower.includes('noise') || lower.includes('squeal') || lower.includes('tick')) {
+    reply = "Common noises:\n- Squealing: drive belts or idlers\n- Cold ticking: valves or timing tensioner\n- Clunking over bumps: suspension bushings or CV joints\n- Grinding: wheel bearings or brakes";
+  }
+
+  setTimeout(() => addMsg(reply, false), 400);
+}
+
+// Welcome message
+setTimeout(() => {
+  addMsg("Hi! I’m the AI Mechanic specialized for the 2005 Subaru Legacy and Outback. Tell me what’s wrong (symptoms, codes, mileage, etc.) and I’ll help diagnose it.", false);
+}, 500);
 </script>
 </body>
 </html>
